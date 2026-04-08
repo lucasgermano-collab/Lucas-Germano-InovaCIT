@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-surface: #10131a;
+  --color-surface-low: #191c22;
+  --color-surface-high: #272a31;
+  --color-surface-highest: #32353c;
+  --color-primary: #c3f5ff;
+  --color-primary-container: #00e5ff;
+  --color-on-surface: #e1e2eb;
+  --color-secondary: #bac8dc;
+  --color-secondary-container: #3a4859;
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased overflow-hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface/40 backdrop-blur-3xl border border-white/5 shadow-2xl;
+  }
+
+  .neon-glow {
+    @apply shadow-[0_0_15px_rgba(0,229,255,0.3)];
+  }
+
+  .neural-trace {
+    background: linear-gradient(90deg, transparent, var(--color-primary-container), transparent);
+    background-size: 200% 100%;
+    height: 2px;
+    width: 100%;
+    animation: neural-pulse 3s linear infinite;
+  }
+
+  @keyframes neural-pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
